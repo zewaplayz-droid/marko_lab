@@ -1,0 +1,43 @@
+---
+description: Marko Lab — osnovna struktura i konvencije projekta
+alwaysApply: true
+---
+
+# Marko Lab — Core Rules
+
+Interaktivni learning lab za AI/LLM, DevOps i MLOps. React + Vite + TypeScript.
+
+## Struktura projekta
+
+```
+src/
+├── labs/           # Interaktivni demo-i po kategoriji
+│   ├── llm/        # Tokenizacija, attention, inference
+│   ├── devops/     # CI/CD, kontejneri, observability
+│   └── mlops/      # ML pipeline, serving, RAG
+├── data/           # Statički sadržaj (labs.ts, glossary.ts)
+├── pages/          # Rutiranje stranica
+├── components/     # Deljene UI komponente
+└── types/          # TypeScript tipovi
+```
+
+## Konvencije
+
+- Svaki lab modul ima: `id`, `category`, `title`, `atoms[]`, `demoComponent`
+- Demo komponente idu u `src/labs/{category}/` sa sufiksom `Demo.tsx`
+- Registruj demo u `src/pages/LabPage.tsx` → `DEMO_MAP`
+- Koristi `FeynmanBox` za tri nivoa objašnjenja: simple, analogy, technical
+- Stil: CSS varijable iz `index.css`, bez CSS framework-a
+
+## Jezik
+
+- UI tekst: srpski (latinica)
+- Kod i komentari: engleski
+- Terminologija: engleski termini sa srpskim objašnjenjem
+
+## Dodavanje novog lab-a
+
+1. Dodaj entry u `src/data/labs.ts`
+2. Kreiraj `src/labs/{category}/NoviDemo.tsx`
+3. Registruj u `DEMO_MAP` u `LabPage.tsx`
+4. Dodaj termine u `src/data/glossary.ts` ako treba

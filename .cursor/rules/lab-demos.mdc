@@ -1,0 +1,43 @@
+---
+description: Struktura lab demo komponenti i interaktivnih primera
+globs: src/labs/**/*.tsx
+alwaysApply: false
+---
+
+# Lab Demo Patterns
+
+## Anatomija demo komponente
+
+```tsx
+export function MojDemo() {
+  // 1. State za interaktivnost
+  // 2. Simulaciona logika (ne pravi API pozivi)
+  // 3. FeynmanBox objašnjenja
+  // 4. Interaktivni UI (slider, button, input)
+  // 5. Vizualizacija rezultata
+  // 6. Technical FeynmanBox na kraju
+}
+```
+
+## Pravila za demo-e
+
+- Demo-i su **simulacije** — ne pozivaju prave API-je (osim ako eksplicitno dodajemo backend)
+- Svaki demo mora biti interaktivan (korisnik nešto menja i vidi rezultat)
+- Koristi postojeće CSS klase: `demo-panel`, `demo-controls`, `btn`, `slider-row`
+- Animacije: `setTimeout`/`setInterval` za simulaciju async procesa
+- Ime komponente: `{Concept}Demo.tsx` (npr. `TokenizationDemo.tsx`)
+
+## Kategorije i boje
+
+| Kategorija | CSS varijabla | Tema |
+|------------|---------------|------|
+| llm | `--color-llm` | Purple — modeli, tokeni, attention |
+| devops | `--color-devops` | Cyan — pipeline, infra, monitoring |
+| mlops | `--color-mlops` | Green — ML lifecycle, serving, RAG |
+
+## Vizualizacije po tipu
+
+- **Pipeline**: `pipeline-viz` + `pipeline-node` sa statusima
+- **Tokeni**: `token-list` + `token-chip`
+- **Metri**: `metric-bar` + `bar-fill`
+- **Tok podataka**: `rag-flow` + `rag-step`

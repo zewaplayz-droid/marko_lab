@@ -1,0 +1,40 @@
+---
+description: React i TypeScript konvencije za Marko Lab
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# React + TypeScript Standards
+
+## Komponente
+
+- Functional components sa hooks
+- Eksplicitni tipovi za props (`interface XxxProps`)
+- Eksportuj named functions, ne default (osim `App.tsx`, `main.tsx`)
+- Path alias: `@/` → `src/`
+
+## State i logika
+
+- `useState` za lokalni UI state
+- `useMemo` za izvedene vrednosti (tokenizacija, filteri)
+- `useCallback` za event handlere u async simulacijama
+- Nema globalnog state management-a (dovoljan je lokalni state)
+
+## Stil
+
+- CSS klase iz `App.css` i `index.css`
+- Inline stilovi samo za dinamičke vrednosti (boje, širine)
+- CSS varijable za teme: `var(--color-llm)`, `var(--color-accent)`, itd.
+
+## Import redosled
+
+1. React / react-router
+2. `@/components`, `@/data`, `@/types`
+3. Lokalni CSS
+
+```typescript
+// ✅
+import { useState } from 'react'
+import { FeynmanBox } from '@/components/FeynmanBox'
+import type { PipelineStage } from '@/types'
+```

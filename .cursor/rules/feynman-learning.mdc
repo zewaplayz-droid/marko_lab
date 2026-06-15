@@ -1,0 +1,36 @@
+---
+description: Feynman metoda učenja — kako pisati lab sadržaj i objašnjenja
+alwaysApply: true
+---
+
+# Feynman Learning Method
+
+Svaki koncept u Marko Lab-u mora biti objašnjen na **tri atomska nivoa**:
+
+## 1. Jednostavno (simple)
+Objasni kao detetu od 12 godina. Bez žargona. Jedna-dve rečenice.
+
+## 2. Analogija (analogy)
+Poveži sa nečim iz svakodnevnog života. Analogija mora biti tačna, ne samo poetična.
+
+## 3. Tehnički (technical)
+Precizna definicija sa ispravnom terminologijom. Uključi formule, alate, i protokole.
+
+## Atomi znanja
+
+- Svaki lab ima `atoms[]` — lista atomskih pojmova koje taj lab pokriva
+- Glossary termini imaju `relatedTerms[]` za povezivanje koncepata
+- Ne preskači nivoe — uvek sva tri Feynman box-a
+
+## Kada pišeš novi sadržaj
+
+```
+❌ "Attention je mehanizam koji omogućava modelu da fokusira se na relevantne delove inputa."
+✅ Simple: "Svaka reč gleda ostale i odlučuje koliko su joj bitne."
+✅ Analogy: "Kao da čitaš i tvoj pogled skače na ključne reči."
+✅ Technical: "Attention(Q,K,V) = softmax(QKᵀ/√dₖ)V"
+```
+
+## Test razumevanja
+
+Ako ne možeš napisati "simple" verziju bez žargona — koncept nije dovoljno razumevan. Vrati se na atom.

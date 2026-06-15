@@ -1,0 +1,59 @@
+---
+description: AI/ML/DevOps terminologija i semantika — kako koristiti termine u projektu
+globs: src/data/**/*
+alwaysApply: false
+---
+
+# AI Tech Stack Terminology
+
+## Semantička hijerarhija
+
+```
+AI (umbrella)
+├── ML (učenje iz podataka)
+│   ├── Deep Learning (neuralne mreže)
+│   │   └── LLM (jezički modeli, Transformer)
+│   └── Classical ML (XGBoost, SVM, ...)
+├── DevOps (isporuka softvera)
+│   ├── CI/CD (automatizacija)
+│   ├── Containers (Docker, K8s)
+│   └── Observability (logs, metrics, traces)
+└── MLOps (DevOps za ML)
+    ├── ML Pipeline (data → train → eval)
+    ├── Model Serving (inference u produkciji)
+    └── RAG (retrieval + generation)
+```
+
+## Pravila za terminologiju
+
+- Koristi **tačne engleske termine** (ne prevodi "token" u "žeton")
+- Svaki termin u glossary-ju MORA imati sva tri Feynman nivoa
+- `relatedTerms` povezuju termine u graf znanja
+- `atoms[]` u lab modulima = ključni pojmovi tog laba
+
+## Česte semantičke zamke
+
+| Termin | NIJE | JESTE |
+|--------|------|-------|
+| AI | Chatbot | Oblast koja obuhvata ML, NLP, vision... |
+| LLM | Google | Large Language Model — specijalizovan za tekst |
+| Token | Reč | Može biti reč, deo reči, ili znak |
+| Embedding | Enkripcija | Vektorska reprezentacija značenja |
+| RAG | Fine-tuning | Retrieval + prompt augmentation |
+| MLOps | DevOps | DevOps PRILAGOĐEN ML lifecycle-u |
+| Container | VM | Deljeni kernel, lakša izolacija od VM-a |
+
+## Dodavanje novog termina
+
+U `src/data/glossary.ts`:
+```typescript
+{
+  id: 'slug',
+  term: 'Engleski termin',
+  category: 'llm' | 'devops' | 'mlops' | 'general',
+  feynmanSimple: '...',
+  feynmanAnalogy: '...',
+  technical: '...',
+  relatedTerms: ['povezani', 'termini'],
+}
+```
